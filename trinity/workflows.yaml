@@ -1,0 +1,39 @@
+version: "1.0"
+workflow: "autonomous-leadgen-trinity"
+description: "Ability Trinity orchestration for autonomous lead generation"
+
+agents:
+  ceo:
+    entrypoint: "agents/ceo_agent.py"
+  lead_finder:
+    entrypoint: "agents/lead_agent.py"
+  lead_enrichment:
+    entrypoint: "agents/enrichment_agent.py"
+  sales:
+    entrypoint: "agents/sales_agent.py"
+
+jobs:
+  - id: scrape_new_leads_hourly
+    schedule: "@hourly"
+    agent: "lead_finder"
+    action:
+      type: http
+      method: GET
+      url: "http://localhost:8000/leads?industry=saas&city=san-francisco&limit=10"
+      headers:
+        x-buyer-id: "trinity-scraper"
+
+  - id: enrich_leads
+    depends_on: ["scrape_new_leads_hourly"]
+    agent: "lead_enrichment"
+    action:
+      type: internal
+      command: "enrich-latest-leads"
+
+  - id: publish_for_sale
+    depends_on: ["enrich_leads"]
+    agent: "sales"
+    action:
+      type: http
+      method: GET
+      url: "http://localhost:8000/metrics"
