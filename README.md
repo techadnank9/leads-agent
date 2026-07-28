@@ -1,5 +1,7 @@
 # Autonomous AI Lead Generation Agent
 
+Metered, pay-per-lead business lead generation service: agents scrape Google Maps via Apify, score/enrich leads, and sell them over an x402-style paid API.
+
 FastAPI backend + Next.js frontend with hackathon-ready buyer/seller economics.
 
 ## What is now wired
@@ -32,7 +34,7 @@ Optional:
 ## Run
 
 ```bash
-cd /Users/adnan/Documents/leads-agent
+cd leads-agent
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
@@ -43,7 +45,7 @@ uvicorn main:app --reload
 Frontend:
 
 ```bash
-cd /Users/adnan/Documents/leads-agent/frontend
+cd frontend
 npm install
 npm run dev
 ```
@@ -72,7 +74,7 @@ npm run dev
 ## Prove external paid transaction
 
 ```bash
-/Users/adnan/Documents/leads-agent/scripts/prove_paid_call.sh https://<your-domain> <payment-signature>
+./scripts/prove_paid_call.sh https://<your-domain> <payment-signature>
 ```
 
 This shows:
